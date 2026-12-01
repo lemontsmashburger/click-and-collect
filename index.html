@@ -2473,6 +2473,41 @@ body{overflow-x:hidden}
   .special-veggie-toggle span{display:inline;min-width:0}
   @media(max-width:480px){.burger-version-toggle{padding:7px 10px;font-size:.79rem}.veggie-hint{font-size:.71rem}}
 </style>
+<style id="lmsb-gourmet-fries-options">
+.menu-fries-upgrade,.special-fries-upgrade{
+  display:grid;gap:9px;padding:14px;border:1px solid rgba(196,134,61,.28);
+  border-radius:18px;background:linear-gradient(135deg,#fff8e9,#f7edda);
+}
+.menu-fries-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#432d22}
+.menu-fries-heading span{font-size:.98rem;font-weight:950;letter-spacing:-.02em}
+.menu-fries-heading small{font-size:.62rem;font-weight:1000;letter-spacing:.14em;color:#9a7045;white-space:nowrap}
+.fries-upgrade-option{
+  display:flex;align-items:center;gap:11px;margin:0;padding:11px 12px;border:1px solid rgba(120,83,48,.16);
+  border-radius:14px;background:rgba(255,253,247,.92);cursor:pointer;color:#432d22;
+}
+.fries-upgrade-option input,.fries-lardons-option input{width:18px;height:18px;flex:0 0 auto;margin:0;accent-color:#a96e32}
+.fries-upgrade-copy{display:grid;gap:3px;min-width:0;flex:1}
+.fries-upgrade-copy strong{font-size:.94rem;line-height:1.15;font-weight:950}
+.fries-upgrade-copy small{font-size:.77rem;line-height:1.3;color:#806b57;font-weight:700}
+.fries-upgrade-price{flex:0 0 auto;padding:6px 9px;border-radius:999px;background:#ead4ad;color:#71471f;font-size:.8rem;font-weight:1000;white-space:nowrap}
+.fries-lardons-option{display:flex;align-items:center;gap:9px;margin:0;padding:9px 11px;border-top:1px solid rgba(120,83,48,.13);color:#654632;font-size:.82rem;font-weight:850;cursor:pointer}
+.fries-lardons-option span{flex:1}
+.fries-lardons-option strong{color:#8f5b2b;white-space:nowrap}
+.special-fries-upgrade{padding:9px;margin-top:1px;gap:5px;border-radius:14px}
+.special-fries-upgrade .fries-upgrade-option{padding:8px 9px;gap:8px}
+.special-fries-upgrade .fries-upgrade-copy strong{font-size:.82rem}
+.special-fries-upgrade .fries-upgrade-copy small{font-size:.7rem}
+.special-fries-upgrade .fries-upgrade-price{font-size:.72rem;padding:5px 7px}
+.special-fries-upgrade .fries-lardons-option{padding:7px 8px;font-size:.74rem;gap:7px}
+.special-fries-upgrade .fries-upgrade-option:has(input:checked){border-color:rgba(169,110,50,.65);background:#fff5df;box-shadow:inset 0 0 0 1px rgba(169,110,50,.10)}
+@media(max-width:600px){
+  .menu-fries-upgrade{padding:11px;border-radius:16px}
+  .menu-fries-heading span{font-size:.9rem}
+  .fries-upgrade-copy strong{font-size:.87rem}
+  .fries-upgrade-copy small{font-size:.73rem}
+  .special-fries-upgrade{padding:8px}
+}
+</style>
 </head>
 <body>
 <div class="topbar brand-nav" id="siteNav">
@@ -2740,8 +2775,8 @@ body{overflow-x:hidden}
   </label>
 </div>
 <div class="option-list" id="formulaOptions">
-<label class="option active"><input checked="" name="formula" type="radio" value="solo"/><div><b id="formulaSoloLabel">Burger seul · 11€</b><span>Le burger uniquement.</span></div></label>
-<label class="option"><input name="formula" type="radio" value="menu"/><div><b id="formulaMenuLabel">Menu burger + frites · 13€</b><span>Sans boisson · avec eau +0,50 € · avec soda +1,50 €.</span></div></label>
+<label class="option active"><input checked="" name="formula" type="radio" value="solo"/><div><b id="formulaSoloLabel">Burger seul · 11€</b></div></label>
+<label class="option"><input name="formula" type="radio" value="menu"/><div><b id="formulaMenuLabel">Menu burger + frites · 13€</b><span></span></div></label>
 </div>
 <div class="drink-choice-box" id="drinkBox" style="display:none">
 <label>Boisson</label>
@@ -2761,6 +2796,18 @@ body{overflow-x:hidden}
 <select aria-hidden="true" class="sr-only-select" id="modalDrink" tabindex="-1">
 <option value="">Sans boisson</option><option value="Eau">Eau</option>
 </select>
+</div>
+<div class="menu-fries-upgrade" id="menuFriesOptions" style="display:none">
+  <div class="menu-fries-heading"><span>🍟La gourmandise en plus</span></div>
+  <label class="fries-upgrade-option" for="modalCheddarFries">
+    <input id="modalCheddarFries" type="checkbox" onchange="window.updateBurgerFriesChoice()"/>
+    <span class="fries-upgrade-copy"><strong>Frites cheddar</strong><small>Frites maison, sauce cheddar maison et crispy onions</small></span>
+    <span class="fries-upgrade-price">+2 €</span>
+  </label>
+  <label class="fries-lardons-option" id="modalLardonsRow" for="modalLardons" style="display:none">
+    <input id="modalLardons" type="checkbox" onchange="window.updateBurgerFriesChoice()"/>
+    <span>La touche fumée : lardons croustillants</span><strong>+0,50 €</strong>
+  </label>
 </div>
 <div class="extras-controls">
 <div class="counter">🧀 Fromage<button onclick="changeModalCounter('cheese',-1)" type="button">−</button><span id="modalCheese">0</span><button onclick="changeModalCounter('cheese',1)" type="button">+</button></div>
@@ -2815,7 +2862,7 @@ body{overflow-x:hidden}
 <script>
 (() => {
   const LIVE_URL = "https://script.google.com/macros/s/AKfycbym3Ks7FXqoD9-RQI0ioC_mhdhx44-A4nY4HhixpqcOg2Mb2gMKv6gKa2kT3Va5it2H_A/exec";
-  const PRICES = {burger:11,menu:13,water:0.5,soda:1.5,student:10,child:8.5,supCheese:2,supSteak:2};
+  const PRICES = {burger:11,menu:13,burgerMoment:13,water:0.5,soda:1.5,student:10,child:8.5,friesCheddar:2,lardons:0.5,supCheese:2,supSteak:2};
   const CABESTO_PROMO_PRICE = Number((PRICES.burger * 0.7).toFixed(2));
   const BURGERS = [
     {key:"yaute",name:"Yaute",image:"yaute.jpg",desc:"Pain brioché, 2 steaks smash, raclette de Savoie IGP, oignons rouges et caramélisés, iceberg, sauce D."},
@@ -2834,7 +2881,7 @@ body{overflow-x:hidden}
   const SPECIAL_MENUS = [
     {key:"student",label:"Menu étudiant",emoji:"🎓",price:10,image:"etudiant.jpg",sub:"Cheese (2 steaks smash, cheddar maturé, oignons rouges, iceberg, moutarde/ketchup) + frites + eau. Justificatif étudiant au retrait."},
     {key:"child",label:"Menu enfant",emoji:"👶",price:8.5,image:"enfant.jpg",sub:"Pain brioché, 1 steak smash, cheddar maturé, iceberg, ketchup + frites + eau ou compote.",choices:["Eau","Compote"]},
-    {key:"burgerMoment",label:"Burger du mois",emoji:"🍔",price:13,image:"mystere.jpg",sub:"Pain brioché, 2 tenders maison, Comté AOP, oignons rouges, iceberg, sauce creamy mustard."}
+    {key:"burgerMoment",label:"Burger du mois",emoji:"🍔",price:PRICES.burgerMoment,image:"mystere.jpg",sub:"Pain brioché, 2 tenders maison, Comté AOP, oignons rouges, iceberg, sauce creamy mustard."}
   ];
 
   // ================== STOCK MANUEL ==================
@@ -3207,6 +3254,15 @@ body{overflow-x:hidden}
   function calcTotal(){return cart.reduce((s,l)=>s+Number(l.price||0)*Number(l.qty||0),0);}
   function cartItemsCount(){return cart.reduce((s,l)=>s+Number(l.qty||0),0);}
   function currentFormula(){const c=document.querySelector('input[name="formula"]:checked');return c?c.value:"solo";}
+  window.updateBurgerFriesChoice = () => updateModalPrice();
+  window.toggleSpecialLardons = idx => {
+    const cheddar = document.getElementById(`special-cheddar-${idx}`);
+    const lardons = document.getElementById(`special-lardons-${idx}`);
+    const row = document.getElementById(`special-lardons-row-${idx}`);
+    if(!cheddar || !lardons || !row) return;
+    row.style.display = cheddar.checked ? "flex" : "none";
+    if(!cheddar.checked) lardons.checked = false;
+  };
   function currentBurgerVersion(){return document.getElementById("burgerVegetarian")?.checked?"vegetarian":"classic";}
   window.updateBurgerVersion=()=>{
     const vegetarian=currentBurgerVersion()==="vegetarian";
@@ -3217,14 +3273,82 @@ body{overflow-x:hidden}
     if(hint) hint.hidden=!vegetarian;
     updateModalPrice();
   };
-  function modalBurgerPrice(){const mode=currentFormula(),drink=document.getElementById("modalDrink").value,cheese=Number(document.getElementById("modalCheese").textContent||0),steak=currentBurgerVersion()==="vegetarian"?0:Number(document.getElementById("modalSteak").textContent||0),burger=activeBurgerOverride||(activeBurgerIndex!==null?BURGERS[activeBurgerIndex]:null),basePrice=burger&&burger.key==="cabesto"?CABESTO_PROMO_PRICE:PRICES.burger;let price=basePrice+(mode==="menu"?PRICES.menu-PRICES.burger:0);if(mode==="menu")price+=drink==="Eau"?PRICES.water:drink?PRICES.soda:0;price+=cheese*PRICES.supCheese+steak*PRICES.supSteak;return price;}
-  function updateModalPrice(){const mode=currentFormula(),burger=activeBurgerOverride||(activeBurgerIndex!==null?BURGERS[activeBurgerIndex]:null),isCabesto=!!(burger&&burger.key==="cabesto"),basePrice=isCabesto?CABESTO_PROMO_PRICE:PRICES.burger,menuPrice=basePrice+(PRICES.menu-PRICES.burger);document.getElementById("drinkBox").style.display=mode==="menu"?"block":"none";document.getElementById("formulaSoloLabel").textContent=isCabesto?"Burger seul · "+euro(basePrice):"Burger seul · 11€";document.getElementById("formulaMenuLabel").textContent=isCabesto?"Menu burger + frites · "+euro(menuPrice):"Menu burger + frites · 13€";document.getElementById("drinkNonePrice").textContent=isCabesto?euro(menuPrice):"13 €";document.getElementById("modalPrice").textContent=euro(modalBurgerPrice());document.querySelectorAll(".option").forEach(label=>{const input=label.querySelector("input");label.classList.toggle("active",input.checked);});}
+  function modalBurgerPrice(){
+    const mode=currentFormula();
+    const drink=document.getElementById("modalDrink").value;
+    const cheese=Number(document.getElementById("modalCheese").textContent||0);
+    const steak=currentBurgerVersion()==="vegetarian"?0:Number(document.getElementById("modalSteak").textContent||0);
+    const burger=activeBurgerOverride||(activeBurgerIndex!==null?BURGERS[activeBurgerIndex]:null);
+    const basePrice=burger&&burger.key==="burgerMoment"?PRICES.burgerMoment:burger&&burger.key==="cabesto"?CABESTO_PROMO_PRICE:PRICES.burger;
+    const cheddarFries=mode==="menu"&&document.getElementById("modalCheddarFries").checked;
+    const lardons=cheddarFries&&document.getElementById("modalLardons").checked;
+    let price=basePrice+(mode==="menu"?PRICES.menu-PRICES.burger:0);
+    if(mode==="menu") price+=drink==="Eau"?PRICES.water:drink?PRICES.soda:0;
+    if(cheddarFries) price+=PRICES.friesCheddar;
+    if(lardons) price+=PRICES.lardons;
+    price+=cheese*PRICES.supCheese+steak*PRICES.supSteak;
+    return price;
+  }
+  function updateModalPrice(){
+    const mode=currentFormula();
+    const burger=activeBurgerOverride||(activeBurgerIndex!==null?BURGERS[activeBurgerIndex]:null);
+    const basePrice=burger&&burger.key==="burgerMoment"?PRICES.burgerMoment:burger&&burger.key==="cabesto"?CABESTO_PROMO_PRICE:PRICES.burger;
+    const menuPrice=basePrice+(PRICES.menu-PRICES.burger);
+    const friesBox=document.getElementById("menuFriesOptions");
+    const cheddarInput=document.getElementById("modalCheddarFries");
+    const lardonsInput=document.getElementById("modalLardons");
+    const lardonsRow=document.getElementById("modalLardonsRow");
+    document.getElementById("drinkBox").style.display=mode==="menu"?"block":"none";
+    friesBox.style.display=mode==="menu"?"grid":"none";
+    if(mode!=="menu"){
+      cheddarInput.checked=false;
+      lardonsInput.checked=false;
+    }
+    lardonsRow.style.display=mode==="menu"&&cheddarInput.checked?"flex":"none";
+    if(!cheddarInput.checked) lardonsInput.checked=false;
+    document.getElementById("formulaSoloLabel").textContent="Burger seul · "+euro(basePrice);
+    document.getElementById("formulaMenuLabel").textContent="Menu burger + frites · "+euro(menuPrice);
+    document.getElementById("drinkNonePrice").textContent=euro(menuPrice);
+    document.getElementById("modalPrice").textContent=euro(modalBurgerPrice());
+    document.querySelectorAll(".option").forEach(label=>{
+      const input=label.querySelector("input");
+      label.classList.toggle("active",input.checked);
+    });
+  }
   window.openBurgerModal = idx => {activeBurgerIndex=idx;activeBurgerOverride=null;const b=BURGERS[idx];if(!isBurgerAvailable(b)){stockToast([stockKeyForBurger(b)]);loadStock();return;}openBurgerChoiceModal(b);};
   window.openBurgerMomentModal = () => {activeBurgerIndex=null;activeBurgerOverride={key:"burgerMoment",name:"Burger du mois",image:"mystere.jpg",desc:"Découvre notre burger du mois."};openBurgerChoiceModal(activeBurgerOverride);};
-  function openBurgerChoiceModal(b){document.getElementById("modalName").textContent=b.name;document.getElementById("modalDesc").textContent=b.desc;const img=document.getElementById("modalImg");img.style.display="block";img.src=b.image;img.alt=b.name;document.querySelector('input[name="formula"][value="solo"]').checked=true;document.getElementById("burgerVegetarian").checked=false;updateModalDrinkOptions();document.getElementById("modalDrink").value="";updateModalDrinkOptions();document.getElementById("modalCheese").textContent="0";document.getElementById("modalSteak").textContent="0";document.getElementById("modalNotes").value="";window.updateBurgerVersion();updateModalPrice();document.getElementById("burgerModal").classList.add("active");}
+  function openBurgerChoiceModal(b){document.getElementById("modalName").textContent=b.name;document.getElementById("modalDesc").textContent=b.desc;const img=document.getElementById("modalImg");img.style.display="block";img.src=b.image;img.alt=b.name;document.querySelector('input[name="formula"][value="solo"]').checked=true;document.getElementById("burgerVegetarian").checked=false;updateModalDrinkOptions();document.getElementById("modalDrink").value="";updateModalDrinkOptions();document.getElementById("modalCheese").textContent="0";document.getElementById("modalSteak").textContent="0";document.getElementById("modalCheddarFries").checked=false;document.getElementById("modalLardons").checked=false;document.getElementById("modalNotes").value="";window.updateBurgerVersion();updateModalPrice();document.getElementById("burgerModal").classList.add("active");}
   window.closeBurgerModal = () => document.getElementById("burgerModal").classList.remove("active");
   window.changeModalCounter = (type,delta) => {if(type==="steak"&&currentBurgerVersion()==="vegetarian")return;const id=type==="cheese"?"modalCheese":"modalSteak";const el=document.getElementById(id);el.textContent=String(Math.max(0,Number(el.textContent||0)+delta));updateModalPrice();};
-  window.addBurgerFromModal = () => {if(activeBurgerIndex==null&&!activeBurgerOverride)return;const isMoment=!!activeBurgerOverride,b=isMoment?activeBurgerOverride:BURGERS[activeBurgerIndex],mode=currentFormula(),vegetarian=currentBurgerVersion()==="vegetarian",drink=document.getElementById("modalDrink").value,cheese=Number(document.getElementById("modalCheese").textContent||0),steak=vegetarian?0:Number(document.getElementById("modalSteak").textContent||0),notes=clean(document.getElementById("modalNotes").value),price=modalBurgerPrice();if(!isMoment&&!isBurgerAvailable(b)){stockToast([stockKeyForBurger(b)]);closeBurgerModal();renderBurgers();loadStock();return;}if(mode==="menu"&&drink&&!isStockAvailable("drink:"+drink)){stockToast(["drink:"+drink]);loadStock();return;}let meta=vegetarian?"Version végétarienne · galette de pomme de terre · ":"";meta+=mode==="menu"?"Menu + frites"+(drink?" + "+drink:""):"Seul";if(!isMoment&&b.key==="cabesto")meta+=" · Offre -30 %";if(cheese)meta+=` · +${cheese} fromage`;if(steak)meta+=` · +${steak} steak`;cart.push({id:uid(),type:"burger",stockKey:isMoment?"":stockKeyForBurger(b),label:"🍔 "+b.name,meta,notes,price,qty:1,mode,baseItems:mode==="solo"?1:(drink?3:2),comped:false});activeBurgerOverride=null;saveCart();renderCart();closeBurgerModal();toast("Ajouté au panier");};
+  window.addBurgerFromModal = () => {
+    if(activeBurgerIndex==null&&!activeBurgerOverride)return;
+    const isMoment=!!activeBurgerOverride;
+    const b=isMoment?activeBurgerOverride:BURGERS[activeBurgerIndex];
+    const mode=currentFormula();
+    const vegetarian=currentBurgerVersion()==="vegetarian";
+    const drink=document.getElementById("modalDrink").value;
+    const cheese=Number(document.getElementById("modalCheese").textContent||0);
+    const steak=vegetarian?0:Number(document.getElementById("modalSteak").textContent||0);
+    const cheddarFries=mode==="menu"&&document.getElementById("modalCheddarFries").checked;
+    const lardons=cheddarFries&&document.getElementById("modalLardons").checked;
+    const notes=clean(document.getElementById("modalNotes").value);
+    const price=modalBurgerPrice();
+    if(!isMoment&&!isBurgerAvailable(b)){
+      stockToast([stockKeyForBurger(b)]);closeBurgerModal();renderBurgers();loadStock();return;
+    }
+    if(mode==="menu"&&drink&&!isStockAvailable("drink:"+drink)){
+      stockToast(["drink:"+drink]);loadStock();return;
+    }
+    let meta=vegetarian?"Version végétarienne · galette de pomme de terre · ":"";
+    meta+=mode==="menu"?"Menu + frites"+(drink?" + "+drink:""):"Seul";
+    if(!isMoment&&b.key==="cabesto")meta+=" · Offre -30 %";
+    if(cheddarFries)meta+=" · Frites cheddar";
+    if(lardons)meta+=" · Lardons croustillants";
+    if(cheese)meta+=` · +${cheese} fromage`;
+    if(steak)meta+=` · +${steak} steak`;
+    cart.push({id:uid(),type:"burger",stockKey:isMoment?"":stockKeyForBurger(b),label:"🍔 "+b.name,meta,notes,price,qty:1,mode,baseItems:mode==="solo"?1:(drink?3:2),comped:false});
+    activeBurgerOverride=null;saveCart();renderCart();closeBurgerModal();toast("Ajouté au panier");
+  };
   let upsellQueue = [];
   function cartHas(key){
     return cart.some(l => String(l.type || "") === key || String(l.label || "").toLowerCase().includes(key));
@@ -3322,10 +3446,23 @@ body{overflow-x:hidden}
       const note=!available
         ? `<p class="stock-note">Indisponible pour le moment</p>`
         : "";
-      const veggieChoice=(e.key==="student"||e.key==="child")
-        ? `<label class="special-veggie-toggle"><input type="checkbox" id="special-veggie-${idx}"><span>🥔 Version végétarienne · galette de pomme de terre</span></label>`
+      const veggieChoice=e.key==="student"
+        ? `<label class="special-veggie-toggle"><input type="checkbox" id="special-veggie-${idx}"><span>🥔 Version végétarienne</span></label>`
         : "";
-      return `<article class="extra-card ${available?"":"is-out"}"><div class="extra-visual extra-${e.key}"><img src="${escapeHtml(e.image)}" alt="${escapeHtml(e.label)}" loading="lazy" onerror="this.style.display='none'"><span>${e.emoji}</span></div><div class="extra-content"><div class="extra-top"><b><span class="extra-emoji">${e.emoji}</span><span class="extra-label-text">${escapeHtml(e.label)}</span></b><span class="price">${euro(e.price)}</span></div><p class="extra-sub">${escapeHtml(e.sub)}</p>${veggieChoice}${choiceSelect}${note}<button class="add-extra" type="button" ${available?"":"disabled"} onclick="window.addSpecialMenu(${idx})">${available?"Ajouter":"Indisponible"}</button></div></article>`;
+      const friesUpgrade=e.key==="student"
+        ? `<div class="special-fries-upgrade">
+            <label class="fries-upgrade-option" for="special-cheddar-${idx}">
+              <input type="checkbox" id="special-cheddar-${idx}" onchange="window.toggleSpecialLardons(${idx})">
+              <span class="fries-upgrade-copy"><strong>Frites cheddar</strong><small>La version ultra-gourmande</small></span>
+              <span class="fries-upgrade-price">+2 €</span>
+            </label>
+            <label class="fries-lardons-option" id="special-lardons-row-${idx}" for="special-lardons-${idx}" style="display:none">
+              <input type="checkbox" id="special-lardons-${idx}">
+              <span>La touche fumée : lardons</span><strong>+0,50 €</strong>
+            </label>
+          </div>`
+        : "";
+      return `<article class="extra-card ${available?"":"is-out"}"><div class="extra-visual extra-${e.key}"><img src="${escapeHtml(e.image)}" alt="${escapeHtml(e.label)}" loading="lazy" onerror="this.style.display='none'"><span>${e.emoji}</span></div><div class="extra-content"><div class="extra-top"><b><span class="extra-emoji">${e.emoji}</span><span class="extra-label-text">${escapeHtml(e.label)}</span></b><span class="price">${euro(e.price)}</span></div><p class="extra-sub">${escapeHtml(e.sub)}</p>${veggieChoice}${choiceSelect}${friesUpgrade}${note}<button class="add-extra" type="button" ${available?"":"disabled"} onclick="window.addSpecialMenu(${idx})">${available?"Ajouter":"Indisponible"}</button></div></article>`;
     }).join("");
   }
   window.addSpecialMenu=idx=>{
@@ -3333,17 +3470,28 @@ body{overflow-x:hidden}
     if(e.key==="burgerMoment"){
       window.openBurgerMomentModal();
       return;
-    }else if(e.key==="student"){
+    }
+    const canUpgradeFries=e.key==="student";
+    const cheddarFries=canUpgradeFries&&!!document.getElementById(`special-cheddar-${idx}`)?.checked;
+    const lardons=cheddarFries&&!!document.getElementById(`special-lardons-${idx}`)?.checked;
+    const friesPrice=(cheddarFries?PRICES.friesCheddar:0)+(lardons?PRICES.lardons:0);
+    if(e.key==="student"){
       const missing=["burger:cheese","drink:Eau"].filter(key=>!isStockAvailable(key));
       if(missing.length){stockToast(missing);loadStock();return;}
       const vegetarian=!!document.getElementById("special-veggie-0")?.checked;
-      cart.push({id:uid(),type:"student",mode:"student",stockKey:"burger:cheese",label:"🎓 Menu étudiant",meta:vegetarian?"Cheese végétarien · galette de pomme de terre + frites + Eau":"Cheese + frites + Eau",notes:"Justificatif étudiant à présenter au retrait",price:PRICES.student,qty:1,baseItems:3,comped:false});
+      let meta=vegetarian?"Cheese végétarien · galette de pomme de terre + frites + Eau":"Cheese + frites + Eau";
+      if(cheddarFries)meta+=" · Frites cheddar";
+      if(lardons)meta+=" · Lardons croustillants";
+      cart.push({id:uid(),type:"student",mode:"student",stockKey:"burger:cheese",label:"🎓 Menu étudiant",meta,notes:"Justificatif étudiant à présenter au retrait",price:PRICES.student+friesPrice,qty:1,baseItems:3,comped:false});
     }else{
       if(!isExtraAvailable(e)){stockToast(["extra:child"]);return;}
       const choice=document.getElementById(`specialChoice-${idx}`)?.value;
       if(!choice || !isStockAvailable("child:"+choice)){stockToast(["child:"+choice]);loadStock();return;}
       const vegetarian=!!document.getElementById(`special-veggie-${idx}`)?.checked;
-      cart.push({id:uid(),type:"child",stockKey:"extra:child",label:`👶 Menu enfant (${choice})`,meta:vegetarian?"Burger végétarien · galette de pomme de terre + frites + "+choice:"Burger + frites + "+choice,notes:"",price:e.price,qty:1,baseItems:3,comped:false});
+      let meta=vegetarian?"Burger végétarien · galette de pomme de terre + frites + "+choice:"Burger + frites + "+choice;
+      if(cheddarFries)meta+=" · Frites cheddar";
+      if(lardons)meta+=" · Lardons croustillants";
+      cart.push({id:uid(),type:"child",stockKey:"extra:child",label:`👶 Menu enfant (${choice})`,meta,notes:"",price:e.price+friesPrice,qty:1,baseItems:3,comped:false});
     }
     saveCart();renderCart();toast("Ajouté au panier");
   };
@@ -4380,5 +4528,7 @@ body{overflow-x:hidden}
 .drink-main-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:420px){.drink-main-buttons{gap:6px}.drink-main-btn{min-width:0;padding:8px 4px}.drink-main-btn span{font-size:.85rem}.drink-main-btn small{font-size:.72rem}}
 </style>
+
+
 </body>
 </html>
