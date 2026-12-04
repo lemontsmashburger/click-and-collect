@@ -2785,7 +2785,7 @@ body{overflow-x:hidden}
 <span>Sans boisson</span><small id="drinkNonePrice">13 €</small>
 </button>
 <button class="drink-main-btn" id="drinkWaterBtn" onclick="selectMenuDrinkType('water')" type="button">
-<span>Eau</span><small>+0,50 €</small>
+<span>Eau</span><small>+1€</small>
 </button>
 <button class="drink-main-btn" id="drinkSodaBtn" onclick="selectMenuDrinkType('soda')" type="button">
 <span>Soda</span><small>+1,50 €</small>
@@ -2862,7 +2862,7 @@ body{overflow-x:hidden}
 <script>
 (() => {
   const LIVE_URL = "https://script.google.com/macros/s/AKfycbym3Ks7FXqoD9-RQI0ioC_mhdhx44-A4nY4HhixpqcOg2Mb2gMKv6gKa2kT3Va5it2H_A/exec";
-  const PRICES = {burger:11,menu:13,burgerMoment:13,water:0.5,soda:1.5,student:10,child:8.5,friesCheddar:2,lardons:0.5,supCheese:2,supSteak:2};
+  const PRICES = {burger:11,menu:13,burgerMoment:13,water:0.5,soda:1.5,student:10,child:8.5,friesCheddar:2,lardons:1,supCheese:2,supSteak:2};
   const CABESTO_PROMO_PRICE = Number((PRICES.burger * 0.7).toFixed(2));
   const BURGERS = [
     {key:"yaute",name:"Yaute",image:"yaute.jpg",desc:"Pain brioché, 2 steaks smash, raclette de Savoie IGP, oignons rouges et caramélisés, iceberg, sauce D."},
