@@ -3340,7 +3340,7 @@ body{overflow-x:hidden}
     meta+=mode==="menu"?"Menu + frites"+(drink?" + "+drink:""):"Seul";
     if(!isMoment&&b.key==="cabesto")meta+=" · Offre -30 %";
     if(cheddarFries)meta+=" · Frites cheddar";
-    if(lardons)meta+=" · Lardons croustillants";
+    if(lardons)meta+=" · Lardons fumés";
     if(cheese)meta+=` · +${cheese} fromage`;
     if(steak)meta+=` · +${steak} steak`;
     cart.push({id:uid(),type:"burger",stockKey:isMoment?"":stockKeyForBurger(b),label:"🍔 "+b.name,meta,notes,price,qty:1,mode,baseItems:mode==="solo"?1:(drink?3:2),comped:false});
@@ -3478,7 +3478,7 @@ body{overflow-x:hidden}
       const vegetarian=!!document.getElementById("special-veggie-0")?.checked;
       let meta=vegetarian?"Cheese végétarien · galette de pomme de terre + frites + Eau":"Cheese + frites + Eau";
       if(cheddarFries)meta+=" · Frites cheddar";
-      if(lardons)meta+=" · Lardons croustillants";
+      if(lardons)meta+=" · Lardons fumés";
       cart.push({id:uid(),type:"student",mode:"student",stockKey:"burger:cheese",label:"🎓 Menu étudiant",meta,notes:"Justificatif étudiant à présenter au retrait",price:PRICES.student+friesPrice,qty:1,baseItems:3,comped:false});
     }else{
       if(!isExtraAvailable(e)){stockToast(["extra:child"]);return;}
