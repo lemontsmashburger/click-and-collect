@@ -3487,7 +3487,7 @@ body{overflow-x:hidden}
       const vegetarian=!!document.getElementById(`special-veggie-${idx}`)?.checked;
       let meta=vegetarian?"Burger végétarien · galette de pomme de terre + frites + "+choice:"Burger + frites + "+choice;
       if(cheddarFries)meta+=" · Frites cheddar";
-      if(lardons)meta+=" · Lardons croustillants";
+      if(lardons)meta+=" · Lardons fumés";
       cart.push({id:uid(),type:"child",stockKey:"extra:child",label:`👶 Menu enfant (${choice})`,meta,notes:"",price:e.price+friesPrice,qty:1,baseItems:3,comped:false});
     }
     saveCart();renderCart();toast("Ajouté au panier");
